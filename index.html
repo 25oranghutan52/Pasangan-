@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Untukmu, di Tahun yang Baru</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- ====== PENGATURAN (bisa diubah di sini atau lewat panel admin) ====== -->
+<script type="application/json" id="cfg">
+{
+"password": "ayam geprek",
+"adminPin": "2027admin",
+"petunjuk": "makanan pertama kali date",
+"salah": "Hmm, belum tepat, Sayang. Coba ingat lagi pelan-pelan ya.",
+"judul": "Selamat Tahun Baru, Sayangku kiraniii",
+"sambutan": "Satu tahun terlewati, dan ada banyak momen bahagia, dan yang paling bahagia adalah dipertemukan dan disatukan  denganmu.",
+"cerita": [
+{"judul":"Satu jepretan kecil","teks":"Aku masih ingat saat pertama kali memberanikan diri untuk foto bersamamu.","foto":"P2210401.jpg","caption":"Nggak bagus, malah bisa dilihat mukaku kyak orang belum mandi"},
+{"judul":"Memberanikan Diri","teks":"Yang paling kusyukuri adalah aku berani ngomong ayok pergi","foto":"IMG_20260831_101836.jpg","caption":"Bahagia versi kita, dengan seporsi geprek dan malam yang menyenangkan"},
+{"judul":"Pengalaman pertamaku dan pertamamu","teks":"Kita kalau kangen, sekali lepasnya sangat brutal ya.","foto":"IMG_20261216_165849.jpg","caption":"Masih di sini, berdua, berbagi kehangatan. dan aku menantikan kehangatan selanjutnya"}
+],
+"judulPesan": "Doaku untuk tahun yang baru",
+"pesan": "Semoga kamu selalu sehat, dimudahkan langkahmu, dan didekatkan dengan semua yang kamu impikan, semoga kamu selalu dikelilingi orang baik.\nSemoga kita bisa semakin dekat, dan selalu diberikan waktu untuk kita berdua menikmati momen romantis bersama.\nSemoga kita semakin sabar, jujur, dan saling menjaga.\n Tuhan memberikan seribu cara mencintaimu, semoga aku salah satunya.\nAku sayang kamu ❤️.",
+"judulHadiah": "Hadiahmu: satu permintaan bebas",
+"teksHadiah": "Tulis apa saja yang kamu mau. Akan kuusahakan sepenuh hati. Kesempatannya cuma satu, jadi pikirkan baik-baik ya.",
+"endpoint": "https://docs.google.com/forms/d/e/1FAIpQLSfphSfEhO5DQrS8GWjfqZZVWCk3BHr6nou7BTcYsU8pY0BHXg/viewform?usp=dialog"
+}
+</script>
+
+<style>
+:root{--navy:#0a1838;--blue:#1d3b78;--sky:#8ec9f5;--pastel:#cfe6fb;--white:#f7faff;--gold:#e8cc85}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.75 Nunito,sans-serif;color:var(--white);background:linear-gradient(var(--navy),var(--blue) 55%,var(--navy)) fixed;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+[hidden]{display:none!important}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;color:var(--pastel)}
+h1{font-size:clamp(2.6rem,8vw,5rem)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.6rem}
+p{white-space:pre-line}
+main,#kunci{position:relative;z-index:1}
+section{max-width:920px;margin:auto;padding:70px 22px}
+.tengah{text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+#hitung{color:var(--gold);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.adegan{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.adegan:nth-child(even) figure{order:-1}
+figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 14px 14px;border:1px solid var(--gold);padding:8px}
+figcaption{text-align:center;color:var(--sky);font-style:italic}
+#kunci{min-height:100vh;display:grid;place-content:center;padding:24px;text-align:center;gap:16px;max-width:440px;margin:auto}
+input,textarea{width:100%;font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #6f9bd1;background:#fff;color:#0a1838}
+button{font:600 1rem Nunito,sans-serif;padding:11px 22px;border:0;border-radius:30px;background:var(--gold);color:var(--navy);cursor:pointer}
+.tombol{display:inline-block;font-weight:600;padding:11px 22px;border-radius:30px;background:var(--gold);color:var(--navy);text-decoration:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.kado{background:#ffffff12;border:1px solid var(--gold);border-radius:20px;padding:34px 22px;display:grid;gap:14px}
+#panel{position:fixed;inset:0;z-index:9;overflow:auto;background:#eef6ff;color:#0a1838;padding:20px}
+#panel>div{max-width:640px;margin:auto;display:grid;gap:10px}
+#panel h2{color:#1d3b78}
+label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+fieldset{display:grid;gap:8px;border:1px solid #8ab;border-radius:12px;padding:12px}
+.baris{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:650px){.adegan{grid-template-columns:1fr;gap:20px}.adegan:nth-child(even) figure{order:0}section{padding:48px 20px}}
+</style>
+</head>
+<body>
+<canvas id="langit" aria-hidden="true"></canvas>
+
+<div id="kunci">
+  <h1 id="gembok">Ada sesuatu untukmu</h1>
+  <p id="vPetunjuk"></p>
+  <input id="sandi" type="password" placeholder="Kata rahasia kita" aria-label="Password" autocomplete="off">
+  <button id="masuk">Masuk</button>
+  <p id="galat" role="alert"></p>
+</div>
+
+<main id="isi" hidden>
+  <section class="hero tengah"><h1 id="vJudul"></h1><p id="vSambutan"></p><div id="hitung"></div><p>Gulir pelan-pelan ke bawah</p></section>
+  <div id="vCerita"></div>
+  <section class="tengah"><h2 id="vJudulPesan"></h2><p id="vPesan"></p></section>
+  <section class="tengah"><div class="kado">
+    <h2 id="vJudulHadiah"></h2><p id="vTeksHadiah"></p>
+    <p><a id="kirim" class="tombol" target="_blank" rel="noopener">Tulis permintaanku</a></p>
+  </div></section>
+</main>
+
+<div id="panel" hidden><div></div></div>
+
+<script>
+// Salinan asli halaman, dipakai untuk tombol "Unduh HTML Jadi"
+const SUMBER = document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+const DASAR = $('cfg').textContent.trim();
+const simpanan = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+let C = JSON.parse(DASAR);
+try{const d=JSON.parse(simpanan.get('tb_draf'));if(d&&d.dasar===DASAR)C=d.isi}catch(e){}
+
+const kosong = 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#1d3b78"/><circle cx="260" cy="140" r="55" fill="#e8cc85"/><circle cx="285" cy="122" r="50" fill="#1d3b78"/><path d="M0 390Q100 320 210 390T400 360V500H0Z" fill="#8ec9f5"/><text x="200" y="460" text-anchor="middle" font-size="24" fill="#0a1838">Foto kita</text></svg>');
+
+function buat(tag,teks,induk,atribut={}){
+  const e=document.createElement(tag); if(teks)e.textContent=teks;
+  Object.assign(e,atribut); induk&&induk.appendChild(e); return e;
+}
+function tampilkan(){
+  for(const k of ['petunjuk','judul','sambutan','judulPesan','pesan','judulHadiah','teksHadiah'])
+    $('v'+k[0].toUpperCase()+k.slice(1)).textContent=C[k];
+  $('kirim').href=C.endpoint;
+  $('vCerita').textContent='';
+  C.cerita.forEach(c=>{
+    const s=buat('section','',$('vCerita'),{className:'adegan'});
+    const d=buat('div','',s); buat('h2',c.judul,d); buat('p',c.teks,d);
+    const f=buat('figure','',s);
+    const g=buat('img','',f,{src:c.foto||kosong,alt:c.caption});
+    g.onerror=()=>{g.onerror=null;g.src=kosong};
+    buat('figcaption',c.caption,f);
+  });
+}
+
+/* Kunci */
+function masuk(){
+  if($('sandi').value.trim().toLowerCase()===C.password.trim().toLowerCase()){
+    $('kunci').hidden=true;$('isi').hidden=false;scrollTo(0,0);pesta=true;
+  } else $('galat').textContent=C.salah;
+}
+$('masuk').onclick=masuk;
+$('sandi').onkeydown=e=>{if(e.key==='Enter')masuk()};
+
+/* Hitung mundur (mengikuti jam perangkat) */
+const TARGET=new Date(2027,0,1).getTime();
+function hitung(){
+  let s=Math.ceil((TARGET-Date.now())/1000);
+  $('hitung').textContent=s>0
+    ?`Menuju 2027: ${s>86400?Math.floor(s/86400)+' hari ':''}${Math.floor(s/3600)%24} jam ${Math.floor(s/60)%60} menit ${s%60} detik`
+    :'2027 sudah tiba. Aku bersyukur ada kamu.';
+}
+setInterval(hitung,1000);hitung();
+
+/* Panel admin */
+const P=$('panel').firstElementChild;
+function simpan(){
+  tampilkan();
+  if(!simpanan.set('tb_draf',JSON.stringify({dasar:DASAR,isi:C})))
+    $('info').textContent='Draf tidak bisa disimpan di browser ini. Segera unduh HTML.';
+}
+function kolom(induk,obj,k,label,panjang){
+  const l=buat('label',label,induk), i=buat(panjang?'textarea':'input','',l,{value:obj[k]});
+  i.oninput=()=>{obj[k]=i.value;simpan()}; return i;
+}
+function tombol(t,induk,fn){buat('button',t,induk,{onclick:fn})}
+function kecilkan(file,selesai){
+  const g=new Image();
+  g.onload=()=>{
+    const r=Math.min(1,1000/Math.max(g.width,g.height)), c=document.createElement('canvas');
+    c.width=g.width*r;c.height=g.height*r;
+    c.getContext('2d').drawImage(g,0,0,c.width,c.height);
+    selesai(c.toDataURL('image/jpeg',.75));URL.revokeObjectURL(g.src);
+  };
+  g.onerror=()=>alert('Format foto tidak didukung. Gunakan JPG atau PNG.');
+  g.src=URL.createObjectURL(file);
+}
+function hasil(){
+  const d=new DOMParser().parseFromString(SUMBER,'text/html');
+  d.getElementById('cfg').textContent='\n'+JSON.stringify(C,null,1).replace(/</g,'\\u003c')+'\n';
+  return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
+}
+function panel(){
+  P.textContent='';
+  buat('h2','Panel pengaturan',P);
+  buat('p','Perubahan tersimpan otomatis di browser ini. Unduh HTML agar pasanganmu melihatnya.',P,{id:'info'});
+  for(const [k,l,p] of [['password','Password pasangan'],['adminPin','PIN panel admin'],['petunjuk','Petunjuk password'],['salah','Pesan bila salah'],['judul','Judul pembuka'],['sambutan','Sambutan',1],['judulPesan','Judul pesan utama'],['pesan','Pesan dan doa',1],['judulHadiah','Judul hadiah'],['teksHadiah','Penjelasan hadiah',1],['endpoint','Link Google Form']]) kolom(P,C,k,l,p);
+  C.cerita.forEach((c,n)=>{
+    const f=buat('fieldset','',P);buat('legend','Cerita '+(n+1),f);
+    kolom(f,c,'judul','Judul');kolom(f,c,'teks','Teks',1);kolom(f,c,'caption','Caption');
+    const u=kolom(f,c,'foto','URL atau path foto');
+    const up=buat('input','',buat('label','Atau pilih file foto',f),{type:'file',accept:'image/*'});
+    up.onchange=()=>up.files[0]&&kecilkan(up.files[0],d=>{c.foto=u.value=d;simpan()});
+    tombol('Hapus cerita ini',f,()=>{if(confirm('Hapus cerita ini?')){C.cerita.splice(n,1);simpan();panel()}});
+  });
+  const b=buat('div','',P,{className:'baris'});
+  tombol('Tambah cerita',b,()=>{C.cerita.push({judul:'Judul',teks:'Ceritamu',foto:'',caption:''});simpan();panel()});
+  tombol('Unduh HTML Jadi',b,()=>{
+    const a=buat('a','',document.body,{href:URL.createObjectURL(new Blob([hasil()],{type:'text/html'})),download:'index.html'});
+    a.click();a.remove();
+  });
+  tombol('Salin HTML',b,async()=>{
+    try{await navigator.clipboard.writeText(hasil());$('info').textContent='HTML tersalin.'}
+    catch(e){$('info').textContent='Gagal menyalin. Gunakan tombol Unduh.'}
+  });
+  tombol('Buang draf',b,()=>{if(confirm('Kembali ke isi asli file?')){simpanan.del('tb_draf');location.reload()}});
+  tombol('Tutup panel',b,()=>$('panel').hidden=true);
+}
+function bukaAdmin(){
+  if(prompt('PIN admin:')!==C.adminPin)return;
+  panel();$('panel').hidden=false;
+}
+// Cara membuka: Ctrl+Shift+E, alamat diakhiri ?edit, atau ketuk judul halaman kunci 5x
+addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.code==='KeyE'){e.preventDefault();bukaAdmin()}});
+let ketuk=0,jeda;
+$('gembok').onclick=()=>{clearTimeout(jeda);jeda=setTimeout(()=>ketuk=0,1500);if(++ketuk===5){ketuk=0;bukaAdmin()}};
+
+/* Langit berbintang dan kembang api halus */
+let pesta=false;
+const cv=$('langit'),x=cv.getContext('2d'),bintang=Array.from({length:110},()=>[Math.random(),Math.random(),Math.random()*1.4+.3,Math.random()*6]);
+let percik=[];
+const tenang=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ukur(){cv.width=innerWidth;cv.height=innerHeight}
+addEventListener('resize',()=>{ukur();if(tenang)gambar(0)});ukur();
+function gambar(t){
+  x.clearRect(0,0,cv.width,cv.height);
+  x.fillStyle='#f7faff';
+  for(const [a,b,r,f] of bintang){x.globalAlpha=.45+.35*Math.sin(t/900+f);x.beginPath();x.arc(a*cv.width,b*cv.height,r,0,7);x.fill()}
+  if(pesta&&!tenang&&Math.random()<.012){
+    const a=Math.random()*cv.width,b=Math.random()*cv.height*.45,w=Math.random()<.5?'#e8cc85':'#8ec9f5';
+    for(let i=0;i<36;i++){const s=i/36*6.283,v=1+Math.random();percik.push({a,b,u:Math.cos(s)*v,v:Math.sin(s)*v,h:1,w})}
+  }
+  percik=percik.filter(p=>p.h>0);
+  for(const p of percik){p.a+=p.u;p.b+=p.v;p.v+=.015;p.h-=.012;x.globalAlpha=Math.max(p.h,0)*.7;x.fillStyle=p.w;x.fillRect(p.a,p.b,2,2)}
+  if(!tenang)requestAnimationFrame(gambar);
+}
+gambar(0);
+tampilkan();
+if(location.search.includes('edit'))bukaAdmin();
+</script>
+</body>
+</html>
